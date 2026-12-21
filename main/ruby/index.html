@@ -378,6 +378,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions (FAQ)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../visual_identity.html">Visual Identity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security_policy.html">Security Policy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../genindex.html">Index</a></li>
 </ul>
 
@@ -549,7 +550,14 @@ to accomplish this automatically.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">:create</span></code> - Create a new table (default)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">:append</span></code> - Append to an existing table</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">:replace</span></code> - Replace an existing table</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">:create_append</span></code> - Create a new table or append to an existing table</p></li>
 </ul>
+<p>The <code class="docutils literal notranslate"><span class="pre">catalog</span></code> parameter specifies the catalog of the table to ingest
+into.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">db_schema</span></code> parameter specifies the database schema of the table
+to ingest into.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">temporary</span></code> parameter specifies whether to ingest into a temporary
+table or not.</p>
 </section>
 <section id="getting-database-driver-metadata">
 <h2>Getting Database/Driver Metadata<a class="headerlink" href="#getting-database-driver-metadata" title="Link to this heading">¶</a></h2>

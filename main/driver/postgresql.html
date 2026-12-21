@@ -378,6 +378,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions (FAQ)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../visual_identity.html">Visual Identity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security_policy.html">Security Policy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../genindex.html">Index</a></li>
 </ul>
 
@@ -781,7 +782,7 @@ Value is <code class="docutils literal notranslate"><span class="pre">-1</span><
 <p>Types without direct Arrow equivalents can still be returned by the driver.
 In this case, the Arrow type will be binary, and the contents will be the raw
 bytes as provided by the PostgreSQL wire protocol.</p>
-<p>For Arrow implementations that support the <a class="reference external" href="https://arrow.apache.org/docs/format/CanonicalExtensions.html" title="(in Apache Arrow v26.0.1)"><span class="xref std std-doc">Opaque canonical
+<p>For Arrow implementations that support the <a class="reference external" href="https://arrow.apache.org/docs/format/CanonicalExtensions.html" title="(in Apache Arrow v27.0.0)"><span class="xref std std-doc">Opaque canonical
 extension type</span></a>, the extension type metadata is
 also always present.  This helps differentiate when the driver intentionally
 returned a binary column from when it returned a binary column as a fallback.</p>
@@ -827,7 +828,7 @@ version of libpq in your Conda environment.</p>
 <p>The PostgreSQL driver is tested against the following DBMSes, which all use
 the PostgreSQL wire protocol:</p>
 <ul class="simple">
-<li><p>PostgreSQL (version 14 through 18)</p></li>
+<li><p>PostgreSQL (version 15 through 19)</p></li>
 <li><p>Citus</p></li>
 <li><p>CockroachDB</p></li>
 <li><p>CrateDB</p></li>

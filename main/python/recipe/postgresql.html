@@ -378,6 +378,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../faq.html">Frequently Asked Questions (FAQ)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../glossary.html">Glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../visual_identity.html">Visual Identity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../security_policy.html">Security Policy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
 </ul>
 
@@ -575,10 +576,10 @@ to use don’t exist.</p>
 </section>
 <section id="loading-csv-files-into-postgresql">
 <h3>Loading CSV Files into PostgreSQL<a class="headerlink" href="#loading-csv-files-into-postgresql" title="Link to this heading">¶</a></h3>
-<p>We can directly pass a <a class="reference external" href="https://arrow.apache.org/docs/python/generated/pyarrow.RecordBatchReader.html#pyarrow.RecordBatchReader" title="(in Apache Arrow v26.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pyarrow.RecordBatchReader</span></code></a> (from
+<p>We can directly pass a <a class="reference external" href="https://arrow.apache.org/docs/python/generated/pyarrow.RecordBatchReader.html#pyarrow.RecordBatchReader" title="(in Apache Arrow v27.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pyarrow.RecordBatchReader</span></code></a> (from
 <code class="docutils literal notranslate"><span class="pre">open_csv</span></code>) to <code class="docutils literal notranslate"><span class="pre">adbc_ingest</span></code>.  We can also pass a
-<a class="reference external" href="https://arrow.apache.org/docs/python/generated/pyarrow.dataset.Dataset.html#pyarrow.dataset.Dataset" title="(in Apache Arrow v26.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pyarrow.dataset.Dataset</span></code></a>, or a
-<a class="reference external" href="https://arrow.apache.org/docs/python/generated/pyarrow.dataset.Scanner.html#pyarrow.dataset.Scanner" title="(in Apache Arrow v26.0.1)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pyarrow.dataset.Scanner</span></code></a>.</p>
+<a class="reference external" href="https://arrow.apache.org/docs/python/generated/pyarrow.dataset.Dataset.html#pyarrow.dataset.Dataset" title="(in Apache Arrow v27.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pyarrow.dataset.Dataset</span></code></a>, or a
+<a class="reference external" href="https://arrow.apache.org/docs/python/generated/pyarrow.dataset.Scanner.html#pyarrow.dataset.Scanner" title="(in Apache Arrow v27.0.0)"><code class="xref py py-class docutils literal notranslate"><span class="pre">pyarrow.dataset.Scanner</span></code></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">112</span><span class="k">with</span> <span class="n">conn</span><span class="o">.</span><span class="n">cursor</span><span class="p">()</span> <span class="k">as</span> <span class="n">cur</span><span class="p">:</span>
 <span class="linenos">113</span>    <span class="n">reader</span> <span class="o">=</span> <span class="n">pyarrow</span><span class="o">.</span><span class="n">csv</span><span class="o">.</span><span class="n">open_csv</span><span class="p">(</span><span class="n">csv_file</span><span class="p">)</span>
 <span class="linenos">114</span>    <span class="n">cur</span><span class="o">.</span><span class="n">adbc_ingest</span><span class="p">(</span><span class="s2">"csvtable"</span><span class="p">,</span> <span class="n">reader</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"create"</span><span class="p">)</span>
@@ -1105,26 +1106,30 @@ decimals do not map onto Arrow decimals.</p>
 </pre></div>
 </div>
 <p>The data is given as a PyArrow RecordBatchReader.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">39</span><span class="n">objects</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">adbc_get_objects</span><span class="p">(</span><span class="n">depth</span><span class="o">=</span><span class="s2">"all"</span><span class="p">)</span><span class="o">.</span><span class="n">read_all</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">39</span><span class="n">objects</span> <span class="o">=</span> <span class="n">conn</span><span class="o">.</span><span class="n">adbc_get_objects</span><span class="p">(</span>
+<span class="linenos">40</span>    <span class="n">depth</span><span class="o">=</span><span class="s2">"all"</span><span class="p">,</span>
+<span class="linenos">41</span>    <span class="n">catalog_filter</span><span class="o">=</span><span class="s2">"postgres"</span><span class="p">,</span>
+<span class="linenos">42</span>    <span class="n">db_schema_filter</span><span class="o">=</span><span class="s2">"public"</span><span class="p">,</span>
+<span class="linenos">43</span><span class="p">)</span><span class="o">.</span><span class="n">read_all</span><span class="p">()</span>
 </pre></div>
 </div>
 <p>We’ll convert it to plain Python data for convenience.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">42</span><span class="n">objects</span> <span class="o">=</span> <span class="n">objects</span><span class="o">.</span><span class="n">to_pylist</span><span class="p">()</span>
-<span class="linenos">43</span><span class="n">catalog</span> <span class="o">=</span> <span class="n">objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="linenos">44</span><span class="k">assert</span> <span class="n">catalog</span><span class="p">[</span><span class="s2">"catalog_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"postgres"</span>
-<span class="linenos">45</span>
-<span class="linenos">46</span><span class="n">db_schema</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">[</span><span class="s2">"catalog_db_schemas"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-<span class="linenos">47</span><span class="k">assert</span> <span class="n">db_schema</span><span class="p">[</span><span class="s2">"db_schema_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"public"</span>
-<span class="linenos">48</span>
-<span class="linenos">49</span><span class="n">tables</span> <span class="o">=</span> <span class="n">db_schema</span><span class="p">[</span><span class="s2">"db_schema_tables"</span><span class="p">]</span>
-<span class="linenos">50</span><span class="n">example</span> <span class="o">=</span> <span class="p">[</span><span class="n">table</span> <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">tables</span> <span class="k">if</span> <span class="n">table</span><span class="p">[</span><span class="s2">"table_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"example"</span><span class="p">]</span>
-<span class="linenos">51</span><span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">example</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
-<span class="linenos">52</span><span class="n">example</span> <span class="o">=</span> <span class="n">example</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-<span class="linenos">53</span>
-<span class="linenos">54</span><span class="k">assert</span> <span class="n">example</span><span class="p">[</span><span class="s2">"table_columns"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"column_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ints"</span>
-<span class="linenos">55</span><span class="k">assert</span> <span class="n">example</span><span class="p">[</span><span class="s2">"table_columns"</span><span class="p">][</span><span class="mi">1</span><span class="p">][</span><span class="s2">"column_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"bigints"</span>
-<span class="linenos">56</span>
-<span class="linenos">57</span><span class="n">conn</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">46</span><span class="n">objects</span> <span class="o">=</span> <span class="n">objects</span><span class="o">.</span><span class="n">to_pylist</span><span class="p">()</span>
+<span class="linenos">47</span><span class="n">catalog</span> <span class="o">=</span> <span class="n">objects</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">48</span><span class="k">assert</span> <span class="n">catalog</span><span class="p">[</span><span class="s2">"catalog_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"postgres"</span>
+<span class="linenos">49</span>
+<span class="linenos">50</span><span class="n">db_schema</span> <span class="o">=</span> <span class="n">catalog</span><span class="p">[</span><span class="s2">"catalog_db_schemas"</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">51</span><span class="k">assert</span> <span class="n">db_schema</span><span class="p">[</span><span class="s2">"db_schema_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"public"</span>
+<span class="linenos">52</span>
+<span class="linenos">53</span><span class="n">tables</span> <span class="o">=</span> <span class="n">db_schema</span><span class="p">[</span><span class="s2">"db_schema_tables"</span><span class="p">]</span>
+<span class="linenos">54</span><span class="n">example</span> <span class="o">=</span> <span class="p">[</span><span class="n">table</span> <span class="k">for</span> <span class="n">table</span> <span class="ow">in</span> <span class="n">tables</span> <span class="k">if</span> <span class="n">table</span><span class="p">[</span><span class="s2">"table_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"example"</span><span class="p">]</span>
+<span class="linenos">55</span><span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">example</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+<span class="linenos">56</span><span class="n">example</span> <span class="o">=</span> <span class="n">example</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="linenos">57</span>
+<span class="linenos">58</span><span class="k">assert</span> <span class="n">example</span><span class="p">[</span><span class="s2">"table_columns"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"column_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"ints"</span>
+<span class="linenos">59</span><span class="k">assert</span> <span class="n">example</span><span class="p">[</span><span class="s2">"table_columns"</span><span class="p">][</span><span class="mi">1</span><span class="p">][</span><span class="s2">"column_name"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"bigints"</span>
+<span class="linenos">60</span>
+<span class="linenos">61</span><span class="n">conn</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>

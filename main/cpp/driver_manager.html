@@ -9,10 +9,10 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://arrow.apache.org/adbc/main/cpp/driver_manager.html" />
 <meta property="og:site_name" content="ADBC" />
-<meta property="og:description" content="This document describes the installation and usage of the C++ driver manager. Installation: Install the appropriate driver package. You can use conda-forge, apt or dnf. conda-forge: mamba install a..." />
+<meta property="og:description" content="This document describes the installation and usage of the C++ driver manager. Installation: Install the appropriate driver package. You can use conda-forge, apt or dnf. conda-forge: mamba install l..." />
 <meta property="og:image" content="https://arrow.apache.org/adbc/main/_static/banner.png" />
 <meta property="og:image:alt" content="ADBC" />
-<meta name="description" content="This document describes the installation and usage of the C++ driver manager. Installation: Install the appropriate driver package. You can use conda-forge, apt or dnf. conda-forge: mamba install a..." />
+<meta name="description" content="This document describes the installation and usage of the C++ driver manager. Installation: Install the appropriate driver package. You can use conda-forge, apt or dnf. conda-forge: mamba install l..." />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Concurrency and Thread Safety" href="concurrency.html"><link rel="prev" title="Quickstart" href="quickstart.html">
 
     <!-- Generated with Sphinx 8.2.3 and Furo 2025.12.19 -->
@@ -378,6 +378,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../faq.html">Frequently Asked Questions (FAQ)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../glossary.html">Glossary</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../visual_identity.html">Visual Identity</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../security_policy.html">Security Policy</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../genindex.html">Index</a></li>
 </ul>
 
@@ -429,12 +430,15 @@
 <p>Install the appropriate driver package. You can use <a class="reference external" href="https://conda-forge.org/">conda-forge</a>, <code class="docutils literal notranslate"><span class="pre">apt</span></code> or <code class="docutils literal notranslate"><span class="pre">dnf</span></code>.</p>
 <p>conda-forge:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">mamba</span> <span class="pre">install</span> <span class="pre">adbc-driver-manager</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mamba</span> <span class="pre">install</span> <span class="pre">libadbc-driver-manager</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">pixi</span> <span class="pre">add</span> <span class="pre">libadbc-driver-manager</span></code></p></li>
 </ul>
 <p>You can use <code class="docutils literal notranslate"><span class="pre">apt</span></code> on the following platforms:</p>
 <ul class="simple">
-<li><p>Debian GNU/Linux trixie</p></li>
-<li><p>Ubuntu 22.04</p></li>
+<li><p>Debian GNU/Linux 13 (“trixie”)</p></li>
+<li><p>Ubuntu 22.04 (“jammy”)</p></li>
+<li><p>Ubuntu 24.04 (“noble”)</p></li>
+<li><p>Ubuntu 26.04 (“resolute”)</p></li>
 </ul>
 <p>Prepare the Apache Arrow APT repository:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>update
